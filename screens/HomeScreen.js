@@ -19,26 +19,48 @@ export default function HomeScreen({ navigation }) {
   const handleLogout = () => {
     Alert.alert('Logout', 'Do you want to log out and return to Login?', [
       { text: 'Cancel', style: 'cancel' },
-      { text: 'Logout', style: 'destructive', onPress: () => navigation.navigate('Login') },
+      {
+        text: 'Logout',
+        style: 'destructive',
+        onPress: () =>
+          navigation.reset({
+            index: 0,
+            routes: [{ name: 'Login' }],
+          }),
+      },
     ]);
   };
 
   return (
     <SafeAreaView style={styles.safeArea}>
       <View style={styles.header}>
-        <View>
-          <Text style={styles.greeting}>Good Morning, User</Text>
+        <View style={styles.greetingContainer}>
+          <Text
+            style={styles.greeting}
+            numberOfLines={1}
+            adjustsFontSizeToFit
+            minimumFontScale={0.8}
+          >
+            Good Morning, User
+          </Text>
           <Text style={styles.greetingSub}>Stay safe on your ride</Text>
         </View>
         <View style={styles.headerIcons}>
           <TouchableOpacity
             style={styles.iconButton}
             onPress={() => Alert.alert('Settings', 'Ride safety settings will be available here.')}
+            accessibilityLabel="Settings"
           >
-            <Ionicons name="settings-outline" size={24} color="#0F172A" />
+            <Ionicons name="settings-outline" size={22} color="#0F172A" />
           </TouchableOpacity>
-          <TouchableOpacity style={styles.iconButton} onPress={handleLogout}>
-            <Ionicons name="person-outline" size={24} color="#0F172A" />
+          <TouchableOpacity
+            style={styles.logoutButton}
+            activeOpacity={0.8}
+            onPress={handleLogout}
+            accessibilityLabel="Logout"
+          >
+            <Ionicons name="log-out-outline" size={16} color="#DC2626" />
+            <Text style={styles.logoutText}>Logout</Text>
           </TouchableOpacity>
         </View>
       </View>
@@ -175,14 +197,18 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    paddingHorizontal: 20,
+    paddingHorizontal: 16,
     paddingVertical: 14,
     backgroundColor: '#F5F6F7',
     borderBottomWidth: 1,
     borderBottomColor: '#ECEEF0',
   },
+  greetingContainer: {
+    flex: 1,
+    marginRight: 8,
+  },
   greeting: {
-    fontSize: 22,
+    fontSize: 20,
     fontWeight: '700',
     color: '#0F172A',
   },
@@ -194,10 +220,26 @@ const styles = StyleSheet.create({
   headerIcons: {
     flexDirection: 'row',
     alignItems: 'center',
+    gap: 8,
   },
   iconButton: {
     padding: 6,
-    marginLeft: 10,
+  },
+  logoutButton: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 4,
+    paddingHorizontal: 10,
+    paddingVertical: 6,
+    borderRadius: 10,
+    borderWidth: 1,
+    borderColor: '#DC2626',
+    backgroundColor: '#FEF2F2',
+  },
+  logoutText: {
+    fontSize: 13,
+    fontWeight: '600',
+    color: '#DC2626',
   },
   scrollContent: {
     paddingHorizontal: 20,
